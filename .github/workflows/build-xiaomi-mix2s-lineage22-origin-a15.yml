@@ -23,6 +23,11 @@ on:
         required: false
         type: string
         default: ""
+      nomount_branch:
+        description: "NoMount branch to inject (default: master)"
+        required: false
+        type: string
+        default: "master"
       patch_susfs:
         description: "Apply SUSFS (base + 4.9 fixed hooks)"
         required: false
@@ -89,6 +94,11 @@ on:
         description: "ROM 标识，仅用于产物文件名（可留空，默认空）"
         required: false
         default: ""
+        type: string
+      nomount_branch:
+        description: "NoMount 分支（URL 与 checkout 都用它，默认 master）"
+        required: false
+        default: "master"
         type: string
       patch_susfs:
         description: "SUSFS（基础补丁 + 4.9 fixed hooks）"
@@ -228,6 +238,7 @@ jobs:
       BASEBAND_GUARD_ENABLE: ${{ inputs.patch_baseband_guard }}
       BASEBAND_GUARD_BOOT: ${{ inputs.patch_baseband_guard_boot }}
       NOMOUNT_ENABLE: ${{ inputs.patch_nomount }}
+      NOMOUNT_BRANCH: "${{ inputs.nomount_branch || 'master' }}"
       FGETPRIORITY_ENABLE: ${{ inputs.patch_fgetpriority }}
       VPNHIDE_ENABLE: ${{ inputs.patch_vpnhide }}
       LZ4KD_ENABLE: ${{ inputs.patch_lz4kd }}

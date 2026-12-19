@@ -8,7 +8,18 @@ runs:
         shell: bash
         run: |
           cd $GITHUB_WORKSPACE/device_kernel/
-          curl https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/master/kernel/setup.sh | bash -s
+
+          if [ -n "${NOMOUNT_BRANCH:-}" ]; then
+            echo "[+] Using NoMount branch: ${NOMOUNT_BRANCH}"
+
+            # The setup script is fetched from the selected branch, and the same branch is
+            # passed to it so NoMount is checked out from that branch after cloning.
+            curl -fsSL "https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/${NOMOUNT_BRANCH}/kernel/setup.sh" | bash -s "$NOMOUNT_BRANCH"
+
+          else
+            # Keep the old behavior for workflows that do not select a branch.
+            curl -fsSL "https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/master/kernel/setup.sh" | bash -s
+          fi
 
           echo "CONFIG_NOMOUNT=y" >> ./arch/${{ env.KERNEL_ARCH }}/configs/${{ env.DEFCONFIG_NAME }}
 
